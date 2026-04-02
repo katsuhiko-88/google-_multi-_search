@@ -44,11 +44,11 @@ scope = [
 # 認証情報設定
 # ダウンロードしたjsonファイル名をクレデンシャル変数に設定（秘密鍵、Pythonファイルから読み込みしやすい位置に置く）
 credentials = ServiceAccountCredentials.from_json_keyfile_name(
-    "my-project-1-489713-38a030b32161.json", scope
+    "", scope
 )
 
 # 共有設定したスプレッドシートキーを格納
-SPREADSHEET_KEY = "1_jMq1Ep8XEJ4BvookQkwiqXMHFft8Pd7WTrTSDCHz04"
+SPREADSHEET_KEY = ""
 
 
 def main():
