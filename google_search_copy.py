@@ -48,12 +48,14 @@ load_dotenv()
 # 認証情報設定
 # ダウンロードしたjsonファイル名をクレデンシャル変数に設定（秘密鍵、Pythonファイルから読み込みしやすい位置に置く）
 credentials = ServiceAccountCredentials.from_json_keyfile_name(
+
     os.getenv("GOOGLE_APPLICATION_CREDENTIALS"),
     scope
 )
 
 # 共有設定したスプレッドシートキーを格納
 SPREADSHEET_KEY = os.getenv("SPREADSHEET_KEY")
+
 
 
 def main():
