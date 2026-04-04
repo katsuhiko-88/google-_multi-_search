@@ -30,6 +30,10 @@ from oauth2client.service_account import ServiceAccountCredentials
 # 時間を扱うためにimport
 import time
 
+from dotenv import load_dotenv
+
+import os
+
 # グーグルのURL
 URL = "https://google.co.jp"
 # グーグルのURLタイトルの確認のため
@@ -40,15 +44,16 @@ scope = [
     "https://spreadsheets.google.com/feeds",
     "https://www.googleapis.com/auth/drive",
 ]
-
+load_dotenv()
 # 認証情報設定
 # ダウンロードしたjsonファイル名をクレデンシャル変数に設定（秘密鍵、Pythonファイルから読み込みしやすい位置に置く）
 credentials = ServiceAccountCredentials.from_json_keyfile_name(
-    "my-project-1-489713-38a030b32161.json", scope
+    os.getenv("GOOGLE_APPLICATION_CREDENTIALS"),
+    scope
 )
 
 # 共有設定したスプレッドシートキーを格納
-SPREADSHEET_KEY = "1_jMq1Ep8XEJ4BvookQkwiqXMHFft8Pd7WTrTSDCHz04"
+SPREADSHEET_KEY = os.getenv("SPREADSHEET_KEY")
 
 
 def main():
@@ -288,6 +293,7 @@ def spread_out(items):
             # シートがなければ新しく作る
             worksheet = workbook.add_worksheet(title=items["keyword"], rows="50", cols="50")
 
+            print("テスト書き込み成功")
         # h1～h5 を文字列に変換する関数
         def convert_heading_list(data):
             result = []
@@ -321,7 +327,7 @@ def spread_out(items):
         ]
 
         # まとめて一括書き込み
-        worksheet.update(range_name="A1:K10", values=values)
+        worksheet.update("A1:K10", values)
 
         print("スプレッドシート出力完了:", items["keyword"])
 
